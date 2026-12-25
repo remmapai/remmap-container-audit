@@ -1,5 +1,5 @@
 name: "RemMap Container Audit"
-description: "Zero-dependency offline security auditor for Dockerfiles, Containerfiles, Docker Compose, and OCI runtime configs with SARIF 2.1.0."
+description: "Offline zero-dependency security auditor for Dockerfiles, Containerfiles, Compose, and OCI configs (SARIF 2.1.0)."
 author: "RemMap"
 branding:
   icon: "box"
