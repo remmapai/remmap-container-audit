@@ -1,0 +1,19 @@
+services:
+  api:
+    image: ghcr.io/example/api:1.4.2@sha256:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8080/health"]
+      interval: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"

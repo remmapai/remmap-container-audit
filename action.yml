@@ -1,0 +1,34 @@
+name: "RemMap Container Audit"
+description: "Zero-dependency offline security auditor for Dockerfiles, Containerfiles, Docker Compose, and OCI runtime configs with SARIF 2.1.0."
+author: "RemMap"
+branding:
+  icon: "box"
+  color: "purple"
+inputs:
+  path:
+    description: "Dockerfile, Compose file, OCI config, or directory to audit"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail CI: critical, high, medium, low, info, none"
+    required: false
+    default: "high"
+  ignore:
+    description: "Comma-separated rule IDs to ignore (e.g. CTR003,CTR011)"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-container-audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_IGNORE: ${{ inputs.ignore }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"
