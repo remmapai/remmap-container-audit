@@ -1,3 +1,10 @@
+> **Consolidated into flagship [`remmapai/remmap`](https://github.com/remmapai/remmap) (`v0.10.0+`).**
+>
+> All rules and capabilities from `remmap-container-audit` (CTR001-CTR024, 24 rules) now live in the unified modular flagship CLI (`pip install remmap` / `uvx remmap`) under `remmap container <path>` (module: `infra`).
+> This standalone repository is archived for historical reference. Please open issues and pull requests in [`remmapai/remmap`](https://github.com/remmapai/remmap).
+
+---
+
 # remmap-container-audit
 
 [![CI](https://github.com/remmapai/remmap-container-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/remmapai/remmap-container-audit/actions/workflows/ci.yml)
